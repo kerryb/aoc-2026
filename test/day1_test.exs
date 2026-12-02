@@ -1,4 +1,3 @@
-# test/day1_test.exs
 defmodule AOC.Day1Test do
   use ExUnit.Case, async: true
 
