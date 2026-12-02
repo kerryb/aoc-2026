@@ -1,15 +1,18 @@
 defmodule AOC.Day2 do
+  @indexes ~w[r o y g b v] |> Enum.with_index() |> Map.new()
+  @cycle_length map_size(@indexes)
+
   def part1(input) do
-    input
-    |> String.codepoints()
-    |> Enum.reduce({0, Stream.cycle(~w[o y g b v r])}, &distance/2)
-    |> elem(0)
+    input |> String.codepoints() |> Enum.reduce({0, "r"}, &move/2) |> elem(0)
   end
 
-  defp distance(target, {distance, waypoints}) do
-    Enum.reduce_while(waypoints, {distance, waypoints}, fn
-      ^target, {dist, wp} -> {:halt, {dist + 1, Stream.drop(wp, 1)}}
-      _waypoint, {dist, wp} -> {:cont, {dist + 1, Stream.drop(wp, 1)}}
-    end)
+  defp move(target, {distance, current}) do
+    delta =
+      case @indexes[target] - @indexes[current] do
+        n when n > 0 -> n
+        n -> n + @cycle_length
+      end
+
+    {distance + delta, target}
   end
 end
