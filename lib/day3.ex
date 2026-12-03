@@ -13,7 +13,7 @@ defmodule AOC.Day3 do
     {trees, y - 1}
   end
 
-  defp find_trees_in_row("", {y, x, trees}), do: {y + 1, 0, trees}
+  defp find_trees_in_row("", {y, _x, trees}), do: {y + 1, 0, trees}
 
   defp find_trees_in_row(<<"#", tail::binary>>, {y, x, trees}) do
     find_trees_in_row(tail, {y, x + 1, MapSet.put(trees, {x, y})})
