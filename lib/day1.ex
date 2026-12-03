@@ -1,4 +1,5 @@
 defmodule AOC.Day1 do
+  @moduledoc false
   def part1(input) do
     first_three_by(input, :desc)
   end

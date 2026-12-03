@@ -1,4 +1,5 @@
 defmodule AOC.Day3 do
+  @moduledoc false
   def part1(input) do
     input |> find_trees() |> count_squares()
   end

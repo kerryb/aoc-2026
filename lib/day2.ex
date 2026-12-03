@@ -1,4 +1,5 @@
 defmodule AOC.Day2 do
+  @moduledoc false
   @indexes ~w[r o y g b v] |> Enum.with_index() |> Map.new()
 
   def part1(input) do
