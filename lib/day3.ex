@@ -44,8 +44,8 @@ defmodule AOC.Day3 do
     Enum.sum_by(trees, &count_rotated_squares_with_origin(&1, trees, grid_size))
   end
 
-  defp count_rotated_squares_with_origin({x, y}, trees, grid_size) do
-    Enum.sum_by(1..grid_size, &count_rotated_squares_with_origin_and_size({x, y}, trees, &1))
+  defp count_rotated_squares_with_origin(origin, trees, grid_size) do
+    Enum.sum_by(1..grid_size, &count_rotated_squares_with_origin_and_size(origin, trees, &1))
   end
 
   defp count_rotated_squares_with_origin_and_size({x, y}, trees, size) do
