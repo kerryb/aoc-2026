@@ -11,4 +11,13 @@ defmodule AOC.Day2Test do
       assert Day2.part1("vvvvvv") == 35
     end
   end
+
+  describe "AOC.Day1.part2/1" do
+    test "returns the maximum distance" do
+      assert Day2.part2("rybryb") == 32
+      assert Day2.part2("vrvbvg") == 33
+      assert Day2.part2("groovyyoyo") == 55
+      assert Day2.part2("roygbvroygbvroygbv") == 103
+    end
+  end
 end
