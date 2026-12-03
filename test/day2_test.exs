@@ -3,7 +3,7 @@ defmodule AOC.Day2Test do
 
   alias AOC.Day2
 
-  describe "AOC.Day1.part1/1" do
+  describe "AOC.Day2.part1/1" do
     test "returns the total distance travelled" do
       assert Day2.part1("obbvb") == 16
       assert Day2.part1("roygbv") == 11
@@ -12,7 +12,7 @@ defmodule AOC.Day2Test do
     end
   end
 
-  describe "AOC.Day1.part2/1" do
+  describe "AOC.Day2.part2/1" do
     test "returns the maximum distance" do
       assert Day2.part2("rybryb") == 32
       assert Day2.part2("vrvbvg") == 33
