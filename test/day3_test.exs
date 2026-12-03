@@ -64,4 +64,26 @@ defmodule AOC.Day3Test do
              """) == 30
     end
   end
+
+  describe "AOC.Day3.part2/1" do
+    test "counts a square rotated clockwise" do
+      assert Day3.part2("""
+             .#...
+             ....#
+             .....
+             #....
+             ...#.
+             """) == 1
+    end
+
+    test "counts a square rotated anticlockwise" do
+      assert Day3.part2("""
+             ...#.
+             #....
+             .....
+             ....#
+             .#...
+             """) == 1
+    end
+  end
 end
