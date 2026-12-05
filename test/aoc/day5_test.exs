@@ -10,6 +10,13 @@ defmodule AOC.Day5Test do
     end
   end
 
+  describe "AOC.Day5.part2/1" do
+    @tag :skip
+    test "returns the sum of all numbers reachable with any number of button presses" do
+      assert Day5.part2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647
+    end
+  end
+
   describe "AOC.Day5.permutations/2" do
     test "returns all permutations of n elements of a list" do
       assert Day5.permutations([1, 2, 3], 2) == [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]
@@ -22,13 +29,21 @@ defmodule AOC.Day5Test do
     end
 
     test "returns a function which appends <a> to an existing value" do
-      assert Operations.new("123").(42) == 42_123
+      assert Operations.new("34").(12) == 1234
+    end
+
+    test "returns a function which does not change a four-diigit value" do
+      assert Operations.new("5").(1234) == 1234
     end
   end
 
   describe "AOC.Day5.Operations.new/1, with “*<a>”" do
     test "returns a function which multiplies the current value by <a>" do
-      assert Operations.new("*12").(11) == 132
+      assert Operations.new("*3").(3333) == 9999
+    end
+
+    test "returns a function which does nothing if multiplying would exceed 9999" do
+      assert Operations.new("*2").(5000) == 5000
     end
   end
 
@@ -46,7 +61,11 @@ defmodule AOC.Day5Test do
 
   describe "AOC.Day5.Operations.new/1, with “oct”" do
     test "returns a function which replaces a number with its octal representation" do
-      assert Operations.new("oct").(123) == 173
+      assert Operations.new("oct").(4095) == 7777
+    end
+
+    test "returns a function which does nothing if the octal number would exceed 9999" do
+      assert Operations.new("oct").(4096) == 4096
     end
   end
 

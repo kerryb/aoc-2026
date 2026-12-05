@@ -29,7 +29,11 @@ defmodule AOC.Day5 do
     @moduledoc false
     def new(<<"*", label::binary>>) do
       number = String.to_integer(label)
-      &(&1 * number)
+
+      &case &1 * number do
+        n when n < 10_000 -> n
+        _ -> &1
+      end
     end
 
     def new(<<"/", label::binary>>) do
@@ -42,7 +46,10 @@ defmodule AOC.Day5 do
     end
 
     def new("oct") do
-      &(&1 |> Integer.to_string(8) |> String.to_integer())
+      &case &1 |> Integer.to_string(8) |> String.to_integer() do
+        n when n < 10_000 -> n
+        _ -> &1
+      end
     end
 
     def new("bksp") do
@@ -50,12 +57,9 @@ defmodule AOC.Day5 do
     end
 
     def new(label) do
-      number = String.to_integer(label)
-      digits = String.length(label)
-
-      fn
-        0 -> number
-        value -> value * 10 ** digits + number
+      &case String.to_integer("#{&1}#{label}") do
+        n when n < 10_000 -> n
+        _ -> &1
       end
     end
   end
