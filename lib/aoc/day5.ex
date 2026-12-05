@@ -1,7 +1,28 @@
 defmodule AOC.Day5 do
   @moduledoc false
+  alias AOC.Day5.Operations
+
   def part1(input) do
-    ~r/\[(.*?)\]/ |> Regex.scan(input, capture: :all_but_first) |> List.flatten()
+    ~r/\[(.*?)\]/
+    |> Regex.scan(input, capture: :all_but_first)
+    |> List.flatten()
+    |> Enum.map(&Operations.new/1)
+    |> possible_times()
+  end
+
+  defp possible_times(operations) do
+    operations |> permutations(3) |> Stream.map(&apply_operations/1) |> Stream.uniq() |> Enum.sum()
+  end
+
+  defp apply_operations(operations) do
+    Enum.reduce(operations, 0, & &1.(&2))
+  end
+
+  def permutations(list, n), do: add_permutations(list, n - 1, Enum.map(list, &[&1]))
+  defp add_permutations(_list, 0, permutations), do: permutations
+
+  defp add_permutations(list, n, permutations) do
+    add_permutations(list, n - 1, Enum.flat_map(list, fn elem -> Enum.map(permutations, &[elem | &1]) end))
   end
 
   defmodule Operations do

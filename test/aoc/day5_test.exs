@@ -5,9 +5,14 @@ defmodule AOC.Day5Test do
   alias AOC.Day5.Operations
 
   describe "AOC.Day5.part1/1" do
-    @tag :skip
     test "returns the sum of all numbers reachable with up to three button presses" do
       assert Day5.part1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
+    end
+  end
+
+  describe "AOC.Day5.permutations/2" do
+    test "returns all permutations of n elements of a list" do
+      assert Day5.permutations([1, 2, 3], 2) == [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]
     end
   end
 
