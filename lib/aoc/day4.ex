@@ -6,6 +6,10 @@ defmodule AOC.Day4 do
     |> Enum.sum_by(&min_instructions/1)
   end
 
+  def part2(input) do
+    input |> String.replace("\n", "") |> min_instructions()
+  end
+
   defp min_instructions(barcode) do
     Enum.reduce_while(1..String.length(barcode), nil, fn length, _acc ->
       if repeats?(barcode, length) do
