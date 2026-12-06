@@ -3,21 +3,24 @@ defmodule AOC.Day5 do
   alias AOC.Day5.Operations
 
   def part1(input) do
-    ~r/\[(.*?)\]/
-    |> Regex.scan(input, capture: :all_but_first)
-    |> List.flatten()
-    |> Enum.map(&Operations.new/1)
+    input
+    |> parse()
     |> possible_times(3)
     |> Enum.sum()
   end
 
   def part2(input) do
+    input
+    |> parse()
+    |> possible_times()
+    |> Enum.sum()
+  end
+
+  defp parse(input) do
     ~r/\[(.*?)\]/
     |> Regex.scan(input, capture: :all_but_first)
     |> List.flatten()
     |> Enum.map(&Operations.new/1)
-    |> possible_times()
-    |> Enum.sum()
   end
 
   defp possible_times(operations, max_presses) do
