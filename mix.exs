@@ -20,7 +20,9 @@ defmodule AOC.MixProject do
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
+    # styler:sort
     [
+      {:benchee, "~> 1.0", only: :dev},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:styler, "~> 1.12", only: [:dev, :test], runtime: false}
     ]
