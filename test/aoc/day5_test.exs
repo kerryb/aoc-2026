@@ -4,27 +4,15 @@ defmodule AOC.Day5Test do
   alias AOC.Day5
   alias AOC.Day5.Operations
 
-  describe "AOC.Day5.part1_old/1" do
+  describe "AOC.Day5.part1/1" do
     test "returns the sum of all numbers reachable with up to three button presses" do
-      assert Day5.part1_old("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
-    end
-  end
-
-  describe "AOC.Day5.part1_new/1" do
-    test "returns the sum of all numbers reachable with up to three button presses" do
-      assert Day5.part1_new("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
+      assert Day5.part1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
     end
   end
 
   describe "AOC.Day5.part2/1" do
     test "returns the sum of all numbers reachable with any number of button presses" do
       assert Day5.part2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647
-    end
-  end
-
-  describe "AOC.Day5.permutations/2" do
-    test "returns all permutations of n elements of a list" do
-      assert Day5.permutations([1, 2, 3], 2) == [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [3, 1], [3, 2], [3, 3]]
     end
   end
 
