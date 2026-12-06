@@ -11,7 +11,6 @@ defmodule AOC.Day5Test do
   end
 
   describe "AOC.Day5.part2/1" do
-    @tag :skip
     test "returns the sum of all numbers reachable with any number of button presses" do
       assert Day5.part2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647
     end

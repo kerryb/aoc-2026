@@ -7,11 +7,25 @@ defmodule AOC.Day5 do
     |> Regex.scan(input, capture: :all_but_first)
     |> List.flatten()
     |> Enum.map(&Operations.new/1)
-    |> possible_times()
+    |> possible_times(3)
+    |> Enum.sum()
   end
 
-  defp possible_times(operations) do
-    operations |> permutations(3) |> Stream.map(&apply_operations/1) |> Stream.uniq() |> Enum.sum()
+  def part2(input) do
+    ~r/\[(.*?)\]/
+    |> Regex.scan(input, capture: :all_but_first)
+    |> List.flatten()
+    |> Enum.map(&Operations.new/1)
+    |> possible_times()
+    |> Enum.sum()
+  end
+
+  defp possible_times(operations, max_presses) do
+    operations |> permutations(max_presses) |> Stream.map(&apply_operations/1) |> Stream.uniq()
+  end
+
+  defp possible_times(_operations) do
+    []
   end
 
   defp apply_operations(operations) do
