@@ -27,12 +27,13 @@ defmodule AOC.Day5 do
     operations |> permutations(max_presses) |> Stream.map(&apply_operations/1) |> Stream.uniq()
   end
 
-  defp possible_times(_operations) do
-    []
-  end
-
-  defp apply_operations(operations) do
-    Enum.reduce(operations, 0, & &1.(&2))
+  defp possible_times(operations) do
+    {MapSet.new(), MapSet.new([0])}
+    |> Stream.iterate(&next_times(&1, operations))
+    |> Stream.drop_while(fn {_all_times, new_times} -> MapSet.size(new_times) > 0 end)
+    |> Enum.take(1)
+    |> hd()
+    |> elem(0)
   end
 
   def permutations(list, n), do: add_permutations(list, n - 1, Enum.map(list, &[&1]))
@@ -40,6 +41,15 @@ defmodule AOC.Day5 do
 
   defp add_permutations(list, n, permutations) do
     add_permutations(list, n - 1, Enum.flat_map(list, fn elem -> Enum.map(permutations, &[elem | &1]) end))
+  end
+
+  defp apply_operations(operations) do
+    Enum.reduce(operations, 0, & &1.(&2))
+  end
+
+  defp next_times({all_times, new_times}, operations) do
+    new_times = new_times |> Enum.flat_map(fn time -> Enum.map(operations, & &1.(time)) end) |> MapSet.new()
+    {MapSet.union(all_times, new_times), MapSet.difference(new_times, all_times)}
   end
 
   defmodule Operations do
