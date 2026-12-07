@@ -4,6 +4,20 @@ defmodule AOC.Day6 do
     input |> parse() |> find_centre()
   end
 
+  def part2(_input, _light) do
+  end
+
+  def build_grid(links) do
+    size = links |> map_size() |> :math.sqrt() |> round()
+    first_corner = Enum.find_value(links, fn {k, v} -> if MapSet.size(v) == 2, do: k end)
+
+    coords = for x <- 0..(size - 1), y <- 0..(size - 1), do: {x, y}
+
+    Enum.reduce(coords, {links, %{}}, fn {x, y}, acc ->
+      Map.put(acc, {x, y}, "X")
+    end)
+  end
+
   defp parse(input) do
     input
     |> String.split("\n", trim: true)
