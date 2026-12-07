@@ -4,6 +4,41 @@ defmodule AOC.Day6 do
     input |> parse() |> find_centre()
   end
 
+  def part2(_input, _light) do
+    ""
+  end
+
+  def build_grid(links) do
+    size = links |> map_size() |> :math.sqrt() |> round()
+    coords = for y <- 0..(size - 1), x <- 0..(size - 1), do: {x, y}
+    coords |> Enum.reduce({links, %{}}, &find_next_vertex/2) |> elem(1)
+  end
+
+  # First corner
+  defp find_next_vertex({0, 0}, {links, grid}) do
+    #  Only sorting to give a consistent result for tests (maps are unordered).
+    {light, _neighbours} = links |> Enum.sort() |> Enum.find(fn {_source, destinations} -> length(destinations) == 2 end)
+    {remove_links(links, light), Map.put(grid, {0, 0}, light)}
+  end
+
+  #  Other lights in first row
+  defp find_next_vertex({x, 0}, {links, grid}) do
+    light_left = grid[{x - 1, 0}]
+    light = Enum.min_by(links[light_left], &length(links[&1]))
+    {remove_links(links, light), Map.put(grid, {x, 0}, light)}
+  end
+
+  # Other lights
+  defp find_next_vertex({x, y}, {links, grid}) do
+    light_above = grid[{x, y - 1}]
+    [light] = links[light_above]
+    {remove_links(links, light), Map.put(grid, {x, y}, light)}
+  end
+
+  defp remove_links(links, light) do
+    Map.new(links, fn {source, destinations} -> {source, List.delete(destinations, light)} end)
+  end
+
   defp parse(input) do
     input
     |> String.split("\n", trim: true)
@@ -18,8 +53,8 @@ defmodule AOC.Day6 do
 
   defp add_link({source, destination}, links) do
     links
-    |> Map.update(source, MapSet.new([destination]), &MapSet.put(&1, destination))
-    |> Map.update(destination, MapSet.new([source]), &MapSet.put(&1, source))
+    |> Map.update(source, [destination], &[destination | &1])
+    |> Map.update(destination, [source], &[source | &1])
   end
 
   defp find_centre(links) do
@@ -31,11 +66,11 @@ defmodule AOC.Day6 do
 
   defp remove_edges(links) do
     links
-    |> Enum.reject(fn {_k, v} -> MapSet.size(v) == 4 end)
+    |> Enum.reject(fn {_k, v} -> length(v) == 4 end)
     |> Enum.reduce(links, fn {light, _}, links ->
       links
       |> Map.delete(light)
-      |> Map.new(fn {source, destinations} -> {source, MapSet.delete(destinations, light)} end)
+      |> Map.new(fn {source, destinations} -> {source, List.delete(destinations, light)} end)
     end)
   end
 end
