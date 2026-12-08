@@ -14,7 +14,6 @@ defmodule AOC.Day1 do
     |> Enum.frequencies()
     |> Enum.sort_by(&elem(&1, 1), sorter)
     |> Enum.take(3)
-    |> Enum.map(&String.to_integer(elem(&1, 0)))
-    |> Enum.reduce(&*/2)
+    |> Enum.product_by(&String.to_integer(elem(&1, 0)))
   end
 end
