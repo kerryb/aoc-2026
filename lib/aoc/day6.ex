@@ -14,32 +14,6 @@ defmodule AOC.Day6 do
     coords |> Enum.reduce({links, %{}}, &find_next_vertex/2) |> elem(1)
   end
 
-  defp find_next_vertex({0, 0}, {links, grid}), do: find_first_corner_light(links, grid)
-  defp find_next_vertex({x, 0}, {links, grid}), do: find_first_row_light(x, links, grid)
-  defp find_next_vertex({x, y}, {links, grid}), do: find_other_light(x, y, links, grid)
-
-  defp find_first_corner_light(links, grid) do
-    #  Only sorting to give a consistent result for tests (maps are unordered).
-    {light, _neighbours} = links |> Enum.sort() |> Enum.find(fn {_source, destinations} -> length(destinations) == 2 end)
-    {remove_links(links, light), Map.put(grid, {0, 0}, light)}
-  end
-
-  defp find_first_row_light(x, links, grid) do
-    light_left = grid[{x - 1, 0}]
-    light = Enum.min_by(links[light_left], &length(links[&1]))
-    {remove_links(links, light), Map.put(grid, {x, 0}, light)}
-  end
-
-  defp find_other_light(x, y, links, grid) do
-    light_above = grid[{x, y - 1}]
-    [light] = links[light_above]
-    {remove_links(links, light), Map.put(grid, {x, y}, light)}
-  end
-
-  defp remove_links(links, light) do
-    Map.new(links, fn {source, destinations} -> {source, List.delete(destinations, light)} end)
-  end
-
   defp parse(input) do
     input
     |> String.split("\n", trim: true)
@@ -73,5 +47,31 @@ defmodule AOC.Day6 do
       |> Map.delete(light)
       |> Map.new(fn {source, destinations} -> {source, List.delete(destinations, light)} end)
     end)
+  end
+
+  defp find_next_vertex({0, 0}, {links, grid}), do: find_first_corner_light(links, grid)
+  defp find_next_vertex({x, 0}, {links, grid}), do: find_first_row_light(x, links, grid)
+  defp find_next_vertex({x, y}, {links, grid}), do: find_other_light(x, y, links, grid)
+
+  defp find_first_corner_light(links, grid) do
+    #  Only sorting to give a consistent result for tests (maps are unordered).
+    {light, _neighbours} = links |> Enum.sort() |> Enum.find(fn {_source, destinations} -> length(destinations) == 2 end)
+    {remove_links(links, light), Map.put(grid, {0, 0}, light)}
+  end
+
+  defp find_first_row_light(x, links, grid) do
+    light_left = grid[{x - 1, 0}]
+    light = Enum.min_by(links[light_left], &length(links[&1]))
+    {remove_links(links, light), Map.put(grid, {x, 0}, light)}
+  end
+
+  defp find_other_light(x, y, links, grid) do
+    light_above = grid[{x, y - 1}]
+    [light] = links[light_above]
+    {remove_links(links, light), Map.put(grid, {x, y}, light)}
+  end
+
+  defp remove_links(links, light) do
+    Map.new(links, fn {source, destinations} -> {source, List.delete(destinations, light)} end)
   end
 end
