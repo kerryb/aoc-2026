@@ -14,22 +14,23 @@ defmodule AOC.Day6 do
     coords |> Enum.reduce({links, %{}}, &find_next_vertex/2) |> elem(1)
   end
 
-  # First corner
-  defp find_next_vertex({0, 0}, {links, grid}) do
+  defp find_next_vertex({0, 0}, {links, grid}), do: find_first_corner_light(links, grid)
+  defp find_next_vertex({x, 0}, {links, grid}), do: find_first_row_light(x, links, grid)
+  defp find_next_vertex({x, y}, {links, grid}), do: find_other_light(x, y, links, grid)
+
+  defp find_first_corner_light(links, grid) do
     #  Only sorting to give a consistent result for tests (maps are unordered).
     {light, _neighbours} = links |> Enum.sort() |> Enum.find(fn {_source, destinations} -> length(destinations) == 2 end)
     {remove_links(links, light), Map.put(grid, {0, 0}, light)}
   end
 
-  #  Other lights in first row
-  defp find_next_vertex({x, 0}, {links, grid}) do
+  defp find_first_row_light(x, links, grid) do
     light_left = grid[{x - 1, 0}]
     light = Enum.min_by(links[light_left], &length(links[&1]))
     {remove_links(links, light), Map.put(grid, {x, 0}, light)}
   end
 
-  # Other lights
-  defp find_next_vertex({x, y}, {links, grid}) do
+  defp find_other_light(x, y, links, grid) do
     light_above = grid[{x, y - 1}]
     [light] = links[light_above]
     {remove_links(links, light), Map.put(grid, {x, y}, light)}
