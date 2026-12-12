@@ -8,12 +8,6 @@ defmodule AOC.Day6 do
     ""
   end
 
-  def build_grid(links) do
-    size = links |> map_size() |> :math.sqrt() |> round()
-    coords = for y <- 0..(size - 1), x <- 0..(size - 1), do: {x, y}
-    coords |> Enum.reduce({links, %{}}, &find_next_vertex/2) |> elem(1)
-  end
-
   defp parse(input) do
     input
     |> String.split("\n", trim: true)
@@ -49,6 +43,16 @@ defmodule AOC.Day6 do
     end)
   end
 
+  def build_grid(links) do
+    size = grid_size(links)
+    coords = for y <- 0..(size - 1), x <- 0..(size - 1), do: {x, y}
+
+    coords
+    |> Enum.reduce({links, %{}}, &find_next_vertex/2)
+    |> elem(1)
+    |> Map.new(fn {coords, light} -> {light, coords} end)
+  end
+
   defp find_next_vertex({0, 0}, {links, grid}), do: find_first_corner_light(links, grid)
   defp find_next_vertex({x, 0}, {links, grid}), do: find_first_row_light(x, links, grid)
   defp find_next_vertex({x, y}, {links, grid}), do: find_other_light(x, y, links, grid)
@@ -74,4 +78,48 @@ defmodule AOC.Day6 do
   defp remove_links(links, light) do
     Map.new(links, fn {source, destinations} -> {source, List.delete(destinations, light)} end)
   end
+
+  def align_grid(grid, coords_1, coords_2, coords_3) do
+    triangle = Map.take(grid, ["1", "2", "3"])
+
+    transform =
+      Enum.reduce_while(
+        [
+          &Function.identity/1,
+          &flip_horizontal/1,
+          &flip_vertical/1
+        ],
+        nil,
+        fn transform, _acc ->
+          if congruent?(transform.(triangle), coords_1, coords_2, coords_3) do
+            {:halt, transform}
+          else
+            {:cont, nil}
+          end
+        end
+      )
+
+    transformed_grid = transform.(grid)
+    translate(transformed_grid, offset(coords_1, transformed_grid["1"]))
+  end
+
+  defp congruent?(%{"1" => {x1, y1}, "2" => {x2, y2}, "3" => {x3, y3}}, {xx1, yy1}, {xx2, yy2}, {xx3, yy3}) do
+    x1 - xx1 == x2 - xx2 and x1 - xx1 == x3 - xx3 and y1 - yy1 == y2 - yy2 and y1 - yy1 == y3 - yy3
+  end
+
+  defp offset({x1, y1}, {x2, y2}), do: {x1 - x2, y1 - y2}
+
+  defp flip_horizontal(grid) do
+    size = grid_size(grid)
+    Map.new(grid, fn {light, {x, y}} -> {light, {size - x, y}} end)
+  end
+
+  defp flip_vertical(grid) do
+    size = grid_size(grid)
+    Map.new(grid, fn {light, {x, y}} -> {light, {x, size - y}} end)
+  end
+
+  defp translate(grid, {dx, dy}), do: Map.new(grid, fn {light, {x, y}} -> {light, {x + dx, y + dy}} end)
+
+  defp grid_size(map), do: map |> map_size() |> :math.sqrt() |> round()
 end
