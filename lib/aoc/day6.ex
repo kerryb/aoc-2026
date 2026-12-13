@@ -80,18 +80,21 @@ defmodule AOC.Day6 do
   end
 
   def align_grid(grid, coords_1, coords_2, coords_3) do
+    grid_size = grid_size(grid)
     triangle = Map.take(grid, ["1", "2", "3"])
 
     transform =
       Enum.reduce_while(
         [
-          &Function.identity/1,
-          &flip_horizontal/1,
-          &flip_vertical/1
+          &identity/2,
+          &flip_horizontal/2,
+          &flip_vertical/2,
+          &(&1 |> flip_horizontal(&2) |> flip_vertical(&2)),
+          &rotate_right/2
         ],
         nil,
         fn transform, _acc ->
-          if congruent?(transform.(triangle), coords_1, coords_2, coords_3) do
+          if congruent?(transform.(triangle, grid_size), coords_1, coords_2, coords_3) do
             {:halt, transform}
           else
             {:cont, nil}
@@ -99,9 +102,11 @@ defmodule AOC.Day6 do
         end
       )
 
-    transformed_grid = transform.(grid)
+    transformed_grid = transform.(grid, grid_size)
     translate(transformed_grid, offset(coords_1, transformed_grid["1"]))
   end
+
+  defp grid_size(map), do: map |> map_size() |> :math.sqrt() |> round()
 
   defp congruent?(%{"1" => {x1, y1}, "2" => {x2, y2}, "3" => {x3, y3}}, {xx1, yy1}, {xx2, yy2}, {xx3, yy3}) do
     x1 - xx1 == x2 - xx2 and x1 - xx1 == x3 - xx3 and y1 - yy1 == y2 - yy2 and y1 - yy1 == y3 - yy3
@@ -109,17 +114,13 @@ defmodule AOC.Day6 do
 
   defp offset({x1, y1}, {x2, y2}), do: {x1 - x2, y1 - y2}
 
-  defp flip_horizontal(grid) do
-    size = grid_size(grid)
-    Map.new(grid, fn {light, {x, y}} -> {light, {size - x, y}} end)
-  end
+  defp identity(grid, _size), do: grid
 
-  defp flip_vertical(grid) do
-    size = grid_size(grid)
-    Map.new(grid, fn {light, {x, y}} -> {light, {x, size - y}} end)
-  end
+  defp flip_horizontal(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {size - x, y}} end)
+
+  defp flip_vertical(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {x, size - y}} end)
+
+  def rotate_right(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {size - y - 1, x}} end)
 
   defp translate(grid, {dx, dy}), do: Map.new(grid, fn {light, {x, y}} -> {light, {x + dx, y + dy}} end)
-
-  defp grid_size(map), do: map |> map_size() |> :math.sqrt() |> round()
 end
