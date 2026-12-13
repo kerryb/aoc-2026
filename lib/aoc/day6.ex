@@ -4,8 +4,8 @@ defmodule AOC.Day6 do
     input |> parse() |> find_centre()
   end
 
-  def part2(_input, _light) do
-    ""
+  def part2(input, coords_1, coords_2, coords_3, light) do
+    input |> parse() |> build_grid() |> align_grid(coords_1, coords_2, coords_3) |> Map.fetch!(light)
   end
 
   defp parse(input) do

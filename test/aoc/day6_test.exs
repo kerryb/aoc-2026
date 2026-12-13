@@ -18,7 +18,6 @@ defmodule AOC.Day6Test do
   end
 
   describe "AOC.Day6.part2/2" do
-    @tag :skip
     test "returns the co-ordinates of the specified light" do
       assert Day6.part2(
                """
@@ -30,8 +29,11 @@ defmodule AOC.Day6Test do
                3-1
                8-3
                """,
-               7
-             ) == "12,22"
+               {11, 20},
+               {10, 22},
+               {12, 20},
+               "7"
+             ) == {12, 22}
     end
   end
 
