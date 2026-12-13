@@ -152,5 +152,51 @@ defmodule AOC.Day6Test do
                "3" => {10, 22}
              }
     end
+
+    test "aligns the grid to light 1, 2, and 3 positions when it needs translating, rotating and flipping vertically", %{
+      grid: grid
+    } do
+      assert Day6.align_grid(grid, {10, 21}, {12, 22}, {10, 20}) == %{
+               "2" => {12, 22},
+               "5" => {12, 21},
+               "7" => {12, 20},
+               "9" => {11, 22},
+               "6" => {11, 21},
+               "8" => {11, 20},
+               "4" => {10, 22},
+               "1" => {10, 21},
+               "3" => {10, 20}
+             }
+    end
+
+    test "aligns the grid to light 1, 2, and 3 positions when it needs translating, rotating and flipping horizontally",
+         %{grid: grid} do
+      assert Day6.align_grid(grid, {12, 21}, {10, 20}, {12, 22}) == %{
+               "2" => {10, 20},
+               "5" => {10, 21},
+               "7" => {10, 22},
+               "9" => {11, 20},
+               "6" => {11, 21},
+               "8" => {11, 22},
+               "4" => {12, 20},
+               "1" => {12, 21},
+               "3" => {12, 22}
+             }
+    end
+
+    test "aligns the grid to light 1, 2, and 3 positions when it needs translating, rotating and flipping vertically and horizontally",
+         %{grid: grid} do
+      assert Day6.align_grid(grid, {12, 21}, {10, 22}, {12, 20}) == %{
+               "2" => {10, 22},
+               "5" => {10, 21},
+               "7" => {10, 20},
+               "9" => {11, 22},
+               "6" => {11, 21},
+               "8" => {11, 20},
+               "4" => {12, 22},
+               "1" => {12, 21},
+               "3" => {12, 20}
+             }
+    end
   end
 end

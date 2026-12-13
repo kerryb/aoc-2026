@@ -90,7 +90,10 @@ defmodule AOC.Day6 do
           &flip_horizontal/2,
           &flip_vertical/2,
           &(&1 |> flip_horizontal(&2) |> flip_vertical(&2)),
-          &rotate_right/2
+          &rotate_right/2,
+          &(&1 |> rotate_right(&2) |> flip_horizontal(&2)),
+          &(&1 |> rotate_right(&2) |> flip_vertical(&2)),
+          &(&1 |> rotate_right(&2) |> flip_horizontal(&2) |> flip_vertical(&2))
         ],
         nil,
         fn transform, _acc ->
@@ -120,7 +123,7 @@ defmodule AOC.Day6 do
 
   defp flip_vertical(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {x, size - y}} end)
 
-  def rotate_right(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {size - y - 1, x}} end)
+  defp rotate_right(grid, size), do: Map.new(grid, fn {light, {x, y}} -> {light, {size - y - 1, x}} end)
 
   defp translate(grid, {dx, dy}), do: Map.new(grid, fn {light, {x, y}} -> {light, {x + dx, y + dy}} end)
 end
