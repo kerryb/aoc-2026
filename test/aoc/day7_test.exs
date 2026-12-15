@@ -1,0 +1,20 @@
+defmodule AOC.Day7Test do
+  use ExUnit.Case, async: true
+
+  alias AOC.Day7
+
+  describe "AOC.Day7.part1/1" do
+    test "returns the coordinates of the shovel" do
+      assert Day7.part1("""
+             A is at 10606,13707
+             B is +17,-161 from A
+             C is -91,+60 from D
+             E is at 10379,13888
+             G is +0,-0 from H
+             SHOVEL is between F and C
+             F is at 9960,13817
+             D is between E and B
+             """) == "10185,13797"
+    end
+  end
+end
