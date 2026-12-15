@@ -1,7 +1,7 @@
 defmodule AOC.Day7 do
   @moduledoc false
-  def part1(input) do
-    input |> parse() |> find("SHOVEL")
+  def part1(input, item) do
+    input |> parse() |> find(item)
   end
 
   defp parse(input) do
