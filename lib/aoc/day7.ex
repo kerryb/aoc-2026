@@ -5,13 +5,13 @@ defmodule AOC.Day7 do
   end
 
   defp parse(input) do
-    input |> String.split("\n", trim: true) |> Map.new(&parse_line/1)
+    input |> String.split("\n", trim: true) |> Enum.flat_map(&parse_line/1) |> Map.new()
   end
 
   defp parse_line(line) do
     Enum.reduce_while([&parse_location/1, &parse_relative/1, &parse_between/1], nil, fn strategy, acc ->
       case strategy.(line) do
-        {:ok, ast} -> {:halt, ast}
+        {:ok, asts} -> {:halt, asts}
         :error -> {:cont, acc}
       end
     end)
@@ -19,21 +19,21 @@ defmodule AOC.Day7 do
 
   defp parse_location(line) do
     case Regex.run(~r/(\w+) is at (\d+),(\d+)/, line, capture: :all_but_first) do
-      [name, x, y] -> {:ok, {name, {:at, String.to_integer(x), String.to_integer(y)}}}
+      [name, x, y] -> {:ok, [{name, {:at, String.to_integer(x), String.to_integer(y)}}]}
       _ -> :error
     end
   end
 
   defp parse_relative(line) do
     case Regex.run(~r/(\w+) is ([+-]\d+),([+-]\d+) from (\w+)/, line, capture: :all_but_first) do
-      [name, x, y, target] -> {:ok, {name, {:relative, String.to_integer(x), String.to_integer(y), target}}}
+      [name, x, y, target] -> {:ok, [{name, {:relative, String.to_integer(x), String.to_integer(y), target}}]}
       _ -> :error
     end
   end
 
   defp parse_between(line) do
     case Regex.run(~r/(\w+) is between (\w+) and (\w+)/, line, capture: :all_but_first) do
-      [name, a, b] -> {:ok, {name, {:between, a, b}}}
+      [name, a, b] -> {:ok, [{name, {:between, a, b}}]}
       _ -> :error
     end
   end
