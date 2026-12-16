@@ -3,9 +3,9 @@ defmodule AOC.Day7Test do
 
   alias AOC.Day7
 
-  describe "AOC.Day7.part1/1" do
+  describe "AOC.Day7.find_item/2" do
     test "returns the coordinates of the requested item" do
-      assert Day7.part1(
+      assert Day7.find_item(
                """
                A is at 10606,13707
                B is +17,-161 from A
