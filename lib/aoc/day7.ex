@@ -9,7 +9,7 @@ defmodule AOC.Day7 do
   end
 
   defp parse_line(line) do
-    Enum.reduce_while([&parse_location/1, &parse_relative/1, &parse_between/1], nil, fn strategy, acc ->
+    Enum.reduce_while([&parse_location/1, &parse_relative/1, &parse_between/1], [], fn strategy, acc ->
       case strategy.(line) do
         {:ok, asts} -> {:halt, asts}
         :error -> {:cont, acc}
@@ -26,15 +26,30 @@ defmodule AOC.Day7 do
 
   defp parse_relative(line) do
     case Regex.run(~r/(\w+) is ([+-]\d+),([+-]\d+) from (\w+)/, line, capture: :all_but_first) do
-      [name, x, y, target] -> {:ok, [{name, {:relative, String.to_integer(x), String.to_integer(y), target}}]}
-      _ -> :error
+      [name, x, y, target] ->
+        {:ok,
+         [
+           {name, {:relative, String.to_integer(x), String.to_integer(y), target}},
+           {target, {:relative, -String.to_integer(x), -String.to_integer(y), name}}
+         ]}
+
+      _ ->
+        :error
     end
   end
 
   defp parse_between(line) do
     case Regex.run(~r/(\w+) is between (\w+) and (\w+)/, line, capture: :all_but_first) do
-      [name, a, b] -> {:ok, [{name, {:between, a, b}}]}
-      _ -> :error
+      [name, a, b] ->
+        {:ok,
+         [
+           {name, {:between, a, b}},
+           {a, {:extends, b, name}},
+           {b, {:extends, a, name}}
+         ]}
+
+      _ ->
+        :error
     end
   end
 
@@ -54,5 +69,11 @@ defmodule AOC.Day7 do
     {ax, ay} = resolve(locations[a], locations)
     {bx, by} = resolve(locations[b], locations)
     {div(ax + bx, 2), div(ay + by, 2)}
+  end
+
+  defp resolve({:extends, a, b}, locations) do
+    {ax, ay} = resolve(locations[a], locations)
+    {bx, by} = resolve(locations[b], locations)
+    {2 * bx - ax, 2 * by - ay}
   end
 end

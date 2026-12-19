@@ -19,5 +19,17 @@ defmodule AOC.Day7Test do
                "SHOVEL"
              ) == "10185,13797"
     end
+
+    test "reasons backwards from rules too" do
+      assert Day7.find_item(
+               """
+               A is at 10,20
+               B is +10,-10 from A
+               B is -100,50 from C
+               A is between C and D
+               """,
+               "D"
+             ) == "-100,80"
+    end
   end
 end
