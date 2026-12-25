@@ -25,24 +25,9 @@ defmodule AOC.Day9 do
 
   defp find_trace({coords, "."}, grid) do
     {coords,
-     case connections(coords, grid) do
-       [:down, :up] -> "|"
-       [:left, :right] -> "-"
-       [:down, :right] -> "F"
-       [:down, :left] -> "7"
-       [:right, :up] -> "L"
-       [:left, :up] -> "J"
-       _ -> nil
-     end ||
-       case possible_connections(coords, grid) do
-         [:down, :up] -> "|"
-         [:left, :right] -> "-"
-         [:down, :right] -> "F"
-         [:down, :left] -> "7"
-         [:right, :up] -> "L"
-         [:left, :up] -> "J"
-         _ -> "."
-       end}
+     tile_for_connections(connections(coords, grid)) ||
+       tile_for_connections(possible_connections(coords, grid)) ||
+       "."}
   end
 
   defp find_trace({coords, tile}, _grid), do: {coords, tile}
@@ -69,6 +54,18 @@ defmodule AOC.Day9 do
       ],
       &is_nil/1
     )
+  end
+
+  defp tile_for_connections(connections) do
+    case connections do
+      [:down, :up] -> "|"
+      [:left, :right] -> "-"
+      [:down, :right] -> "F"
+      [:down, :left] -> "7"
+      [:right, :up] -> "L"
+      [:left, :up] -> "J"
+      _ -> nil
+    end
   end
 
   defp calculate_time(grid) do
