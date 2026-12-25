@@ -32,28 +32,20 @@ defmodule AOC.Day9 do
 
   defp find_trace({coords, tile}, _grid), do: {coords, tile}
 
-  defp connections({x, y}, grid) do
+  defp connections({x, y}, grid, list_fun \\ &Function.identity/1) do
     Enum.reject(
       [
-        if(grid[{x, y + 1}] in ~w[| L J], do: :down),
-        if(grid[{x - 1, y}] in ~w[- L F], do: :left),
-        if(grid[{x + 1, y}] in ~w[- 7 J], do: :right),
-        if(grid[{x, y - 1}] in ~w[| F 7], do: :up)
+        if(grid[{x, y + 1}] in list_fun.(~w[| L J]), do: :down),
+        if(grid[{x - 1, y}] in list_fun.(~w[- L F]), do: :left),
+        if(grid[{x + 1, y}] in list_fun.(~w[- 7 J]), do: :right),
+        if(grid[{x, y - 1}] in list_fun.(~w[| F 7]), do: :up)
       ],
       &is_nil/1
     )
   end
 
-  defp possible_connections({x, y}, grid) do
-    Enum.reject(
-      [
-        if(grid[{x, y + 1}] in ~w[. | L J], do: :down),
-        if(grid[{x - 1, y}] in ~w[. - L F], do: :left),
-        if(grid[{x + 1, y}] in ~w[. - 7 J], do: :right),
-        if(grid[{x, y - 1}] in ~w[. | F 7], do: :up)
-      ],
-      &is_nil/1
-    )
+  defp possible_connections(coords, grid) do
+    connections(coords, grid, &["." | &1])
   end
 
   defp tile_for_connections(connections) do
